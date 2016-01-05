@@ -1,6 +1,24 @@
 Teem Widgets brings Teem content to your community's website, allowing your audience to discover what's going on your community and start engaging with your current issues.
 
-# Workspace Widget
+## 1. Insert javascript
+
+Insert this javascript snippet inside your `<body` tag in your page
+
+```html
+<body>
+  <script>(function(d, s, id) {
+	  var js, fjs = d.getElementsByTagName(s)[0];
+	  if (d.getElementById(id)) return;
+	  js = d.createElement(s); js.id = id;
+	  js.src = "//app.teem.works/js/widgets.js";
+	  fjs.parentNode.insertBefore(js, fjs);
+	}(document, 'script', 'teem-wjs'));</script>
+</body>
+```
+
+## 2. Choose widget
+
+### Workspace Widget
 
 The workspace widget shows three tabs: the pad, the need list and the chat
 
@@ -19,7 +37,7 @@ Example for creating workspaces dynamically, with a local ID:
 </div>
 ```
 
-## Options
+#### Options
 * `data-id`: The Teem ID of the workspace
 * `data-title`: The title of the workspace, if it has not already one
 * `data-local-id`: Create a new workspace, based on a local id (link this workspace dynamically to a existing local entry). If it is already created, the workspace will be found by its local id.
