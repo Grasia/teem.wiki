@@ -2,7 +2,7 @@ Teem Widgets brings Teem content to your community's website, allowing your audi
 
 ## 1. Insert javascript
 
-Insert this javascript snippet inside your `<body` tag in your page
+Insert this javascript snippet inside your `<body>` tag in your page
 
 ```html
 <body>
