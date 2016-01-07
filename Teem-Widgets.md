@@ -33,7 +33,9 @@ Example for creating workspaces dynamically, with a local ID:
 ```html
 <div class="teem-project"
      data-title="Fancy proposal"
-     data-local-id="23">
+     data-local-id="23"
+     data-community-id="bG9jYWwubmV0L3MrRjlqNGxsRXcyeUQ">
+
 </div>
 ```
 
@@ -41,3 +43,4 @@ Example for creating workspaces dynamically, with a local ID:
 * `data-id`: The Teem ID of the workspace
 * `data-title`: The title of the workspace, if it has not already one
 * `data-local-id`: Create a new workspace, based on a local id (link this workspace dynamically to a existing local entry). If it is already created, the workspace will be found by its local id.
+* `data-community-id`: The Teem ID of the community where the workspace will be created
