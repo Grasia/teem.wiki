@@ -6,6 +6,7 @@ Insert this javascript snippet inside your `<body>` tag in your page
 
 ```html
 <body>
+
   <script>(function(d, s, id) {
 	  var js, fjs = d.getElementsByTagName(s)[0];
 	  if (d.getElementById(id)) return;
@@ -13,6 +14,7 @@ Insert this javascript snippet inside your `<body>` tag in your page
 	  js.src = "//app.teem.works/js/widgets.js";
 	  fjs.parentNode.insertBefore(js, fjs);
 	}(document, 'script', 'teem-wjs'));</script>
+
 </body>
 ```
 
