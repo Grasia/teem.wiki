@@ -11,7 +11,7 @@ Insert this javascript snippet inside your `<body>` tag in your page
 	  var js, fjs = d.getElementsByTagName(s)[0];
 	  if (d.getElementById(id)) return;
 	  js = d.createElement(s); js.id = id;
-	  js.src = "//app.teem.works/js/widgets.js";
+	  js.src = "https://app.teem.works/js/widgets.js";
 	  fjs.parentNode.insertBefore(js, fjs);
 	}(document, 'script', 'teem-wjs'));</script>
 
