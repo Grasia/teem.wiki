@@ -24,8 +24,7 @@ The workspace widget shows three tabs: the pad, the need list and the chat
 
 ```html
 <div class="teem-project"
-     data-id="cHJvdG90eXBlLnAycHZhbHVlLmV1L3MrdmFzamZYdEM1TkE">
-</div>
+     data-id="cHJvdG90eXBlLnAycHZhbHVlLmV1L3MrdmFzamZYdEM1TkE"></div>
 ```
 
 Example for creating workspaces dynamically, with a local ID:
@@ -34,9 +33,7 @@ Example for creating workspaces dynamically, with a local ID:
 <div class="teem-project"
      data-title="Fancy proposal"
      data-local-id="23"
-     data-community-id="bG9jYWwubmV0L3MrRjlqNGxsRXcyeUQ">
-
-</div>
+     data-community-id="bG9jYWwubmV0L3MrRjlqNGxsRXcyeUQ"></div>
 ```
 
 #### Options
