@@ -44,6 +44,6 @@ Example for creating workspaces dynamically, with a local ID:
 * `data-local-id`: Create a new workspace, based on a local id (link this workspace dynamically to a existing local entry). If it is already created, the workspace will be found by its local id.
 * `data-community-id`: The Teem ID of the community where the workspace will be created
 
-## Enjoy!
+## 3. Enjoy!
 
 You can see a demo at https://p2pvalue.github.io/teem/widgets/production.html
