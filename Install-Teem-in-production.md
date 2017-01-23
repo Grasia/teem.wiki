@@ -1,5 +1,103 @@
 Teem has two parts, backend (SwellRT) and frontend (Teem app). In order to setup Teem, you need to install both parts.
 
+## Backend (SwellRT)
+
+Teem is built on top of [SwellRT](http://swellrt.org/)
+
+The easiest / more straightforward way to setup a funcional SwellRT is using [Docker Compose](https://www.docker.com/products/docker-compose)
+
+You can use the following `docker-compose.yml` file as reference
+
+```
+version: '2'
+services:
+  swellrt:
+    image: p2pvalue/swellrt:${SWELLRT_VERSION}
+    hostname: swellrt.teem.works
+    restart: always
+    depends_on:
+      - mongo
+    ports:
+      - "127.0.0.1:9898:9898"
+    volumes:
+      - ./swellrt/config:/usr/local/swellrt/config
+      - ./swellrt/log:/usr/local/swellrt/log
+      - ./swellrt/sessions:/usr/local/swellrt/sessions
+      - ./swellrt/avatars:/usr/local/swellrt/avatars
+      - ./swellrt/attachments:/usr/local/swellrt/attachments
+  mongo:
+    image: mongo:latest
+    restart: always
+    volumes:
+      - ./mongo:/data/db
+  prerender:
+    image: p2pvalue/docker-prerender
+    restart: always
+    ports:
+      - "127.0.0.1:9830:3000"
+
+```
+
+This configuration also includes a [Prerender](https://prerender.io/) image so your Teem is accesible by search engines and messaging apps
+
+Run everything using
+
+```
+docker-compose up
+```
+
+Finally, you have to setup the proxy in your nginx
+
+```
+map $http_upgrade $connection_upgrade {                                                                                                                                                                      [78/284]
+        default Upgrade;
+        ''      close;
+}
+
+server {
+        listen 80;
+        listen [::]:80;
+
+        server_name     swellrt.teem.works;
+        rewrite     ^   https://$server_name$request_uri? permanent;
+}
+
+server {
+        listen 443;
+        listen [::]:443;
+
+        server_name     swellrt.teem.works;
+
+        # Remove header from proxy so SwellRT assets can be cached
+        add_header Last-Modified "";
+
+        ssl on;
+        ssl_certificate /etc/letsencrypt/live/teem.works/fullchain.pem;
+        ssl_certificate_key /etc/letsencrypt/live/teem.works/privkey.pem;
+
+        ssl_session_timeout 5m;
+
+        ssl_protocols SSLv3 TLSv1;
+        ssl_ciphers ALL:!ADH:!EXPORT56:RC4+RSA:+HIGH:+MEDIUM:+LOW:+SSLv3:+EXP;
+        ssl_prefer_server_ciphers on;
+
+        location / {
+                proxy_pass http://127.0.0.1:9898/;
+                proxy_set_header  X-Real-IP  $remote_addr;
+                proxy_set_header  Host  $http_host;
+                proxy_set_header X-Forwarded-Proto $scheme;
+                proxy_http_version 1.1;
+                proxy_set_header Upgrade $http_upgrade;
+                proxy_set_header Connection $connection_upgrade;
+                proxy_buffering off;
+                proxy_ignore_client_abort off;
+                break;
+        }
+}
+
+```
+
+
 ## Frontend (Teem app)
 
 Teem app are just files that are served through a web server.
