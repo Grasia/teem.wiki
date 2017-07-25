@@ -196,4 +196,5 @@ server {
                 }
         }
 }
+we are using prerender
 ```
