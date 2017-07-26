@@ -35,7 +35,7 @@ services:
     restart: always
 ```
 
-This configuration also includes a teem-link-preview server for giving access to contextual link information and also helps in making teem more accessible for the search engines.
+This configuration also includes a [teem-link-preview](https://github.com/krshubham/teem-link-preview) server for giving access to contextual link information and also helps in making teem more accessible for the search engines.
 Run everything using
 
 ```
@@ -154,38 +154,38 @@ server {
         ssl_prefer_server_ciphers on;
 
         location / {
-                try_files $uri @teemlp;
+                try_files $uri @teemLinkPreview;
                 etag on;
         }
  
-        location @teemlp {
+        location @teemLinkPreview {
         
-                set $teemlp 0;
+                set $teemLinkPreview 0;
 
                 if ($http_user_agent ~* "baiduspider|twitterbot|facebookexternalhit|rogerbot|linkedinbot|embedly|quora link preview|showyoubot|outbrain|pinterest|slackbot|vkShare|W3C_Validator|WhatsApp") {
-                        set $teemlp 1;
+                        set $teemLinkPreview 1;
                 }
 
-                if ($http_user_agent ~ "teemlp") {
-                        set $teemlp 0;
+                if ($http_user_agent ~ "teemLinkPreview") {
+                        set $teemLinkPreview 0;
                 }
 
 
                 if ($uri ~ "\.(js|css|xml|less|png|jpg|jpeg|gif|pdf|doc|txt|ico|rss|zip|mp3|rar|exe|wmv|doc|avi|ppt|mpg|mpeg|tif|wav|mov|psd|ai|xls|mp4|m4a|swf|dat|dmg|iso|flv|m4v|torrent|ttf|woff)") {
-                        set $teemlp 0;
+                        set $teemLinkPreview 0;
                 }
         
                 #resolve using Google's DNS server to force DNS resolution and prevent caching of IPs
                 resolver 8.8.8.8;
  
-                if ($teemlp = 1) {
+                if ($teemLinkPreview = 1) {
             
-                        set $teemlp "127.0.0.1:9090";
+                        set $teemLinkPreview "127.0.0.1:9090";
                         rewrite .* /$scheme://$host$request_uri? break;
-                        proxy_pass http://$teemlp;
+                        proxy_pass http://$teemLinkPreview;
                 }
 
-                if ($teemlp = 0) {
+                if ($teemLinkPreview = 0) {
                         rewrite .* /index.html break;
                 }
         }
