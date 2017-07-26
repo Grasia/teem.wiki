@@ -30,16 +30,12 @@ services:
     restart: always
     volumes:
       - ./mongo:/data/db
-  prerender:
-    image: p2pvalue/docker-prerender
+  teem-link-preview:
+    image: krshubham/teem-link-preview
     restart: always
-    ports:
-      - "127.0.0.1:9830:3000"
-
 ```
 
-This configuration also includes a [Prerender](https://prerender.io/) image so your Teem is accesible by search engines and messaging apps
-
+This configuration also includes a teem-link-preview server for giving access to contextual link information and also helps in making teem more accessible for the search engines.
 Run everything using
 
 ```
@@ -158,43 +154,41 @@ server {
         ssl_prefer_server_ciphers on;
 
         location / {
-                try_files $uri @prerender;
+                try_files $uri @teemlp;
                 etag on;
         }
  
-        location @prerender {
-                #proxy_set_header X-Prerender-Token YOUR_TOKEN;
+        location @teemlp {
         
-                set $prerender 0;
+                set $teemlp 0;
 
                 if ($http_user_agent ~* "baiduspider|twitterbot|facebookexternalhit|rogerbot|linkedinbot|embedly|quora link preview|showyoubot|outbrain|pinterest|slackbot|vkShare|W3C_Validator|WhatsApp") {
-                        set $prerender 1;
+                        set $teemlp 1;
                 }
 
-                if ($http_user_agent ~ "Prerender") {
-                        set $prerender 0;
+                if ($http_user_agent ~ "teemlp") {
+                        set $teemlp 0;
                 }
 
 
                 if ($uri ~ "\.(js|css|xml|less|png|jpg|jpeg|gif|pdf|doc|txt|ico|rss|zip|mp3|rar|exe|wmv|doc|avi|ppt|mpg|mpeg|tif|wav|mov|psd|ai|xls|mp4|m4a|swf|dat|dmg|iso|flv|m4v|torrent|ttf|woff)") {
-                        set $prerender 0;
+                        set $teemlp 0;
                 }
         
                 #resolve using Google's DNS server to force DNS resolution and prevent caching of IPs
                 resolver 8.8.8.8;
  
-                if ($prerender = 1) {
+                if ($teemlp = 1) {
             
-                        #setting prerender as a variable forces DNS resolution since nginx caches IPs and doesnt play well with load balancing
-                        set $prerender "127.0.0.1:9830";
+                        set $teemlp "127.0.0.1:9090";
                         rewrite .* /$scheme://$host$request_uri? break;
-                        proxy_pass http://$prerender;
+                        proxy_pass http://$teemlp;
                 }
 
-                if ($prerender = 0) {
+                if ($teemlp = 0) {
                         rewrite .* /index.html break;
                 }
         }
 }
-we are using prerender
+In case of any issues feel free to post in the gitter channel at [this](https://gitter.im/P2Pvalue/teem) place.
 ```
