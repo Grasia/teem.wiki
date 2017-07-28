@@ -162,7 +162,7 @@ server {
         
                 set $teemLinkPreview 0;
 
-                if ($http_user_agent ~* "baiduspider|twitterbot|facebookexternalhit|rogerbot|linkedinbot|embedly|quora link preview|showyoubot|outbrain|pinterest|slackbot|vkShare|W3C_Validator|WhatsApp") {
+                if ($http_user_agent ~* "baiduspider|twitterbot|facebookexternalhit|rogerbot|linkedinbot|embedly|quora link preview|showyoubot|outbrain|pinterest|slackbot|vkShare|W3C_Validator|WhatsApp|Googlebot|slurp!|BingBot") {
                         set $teemLinkPreview 1;
                 }
 
@@ -179,10 +179,8 @@ server {
                 resolver 8.8.8.8;
  
                 if ($teemLinkPreview = 1) {
-            
-                        set $teemLinkPreview "127.0.0.1:9090";
-                        rewrite .* /$scheme://$host$request_uri? break;
-                        proxy_pass http://$teemLinkPreview;
+            #setting prerender as a variable forces DNS resolution since nginx caches IPs and doesnt play well with load balancing
+                        proxy_pass http://127.0.0.1:9090;
                 }
 
                 if ($teemLinkPreview = 0) {
